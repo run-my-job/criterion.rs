@@ -1,12 +1,4 @@
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
-      - version-0.4
-
+on: push
 name: tests
 env:
   CARGO_TERM_COLOR: always
@@ -14,7 +6,7 @@ env:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -71,7 +63,7 @@ jobs:
 
   nextest-compat:
     name: Check compatibility with nextest
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:
@@ -93,7 +85,7 @@ jobs:
 
   # If this fails, consider changing your text or adding something to .typos.toml
   typos:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -105,7 +97,7 @@ jobs:
   # oldest versions allowed by the semver spec. This ensures we have not
   # under-specified any dependency
   minimal-versions:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
